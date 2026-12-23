@@ -189,7 +189,7 @@ cargo run --bin download-models
 
 ### 2. Export system-wide
 
-`export.sh` installs the binary to `~/.local/bin` (or a directory you pass):
+`export.sh` installs the binary to `~/.local/bin` (or a directory you pass) and installs the Finder Quick Action to `~/Library/Services/Transcribe.workflow`:
 
 ```bash
 ./export.sh
@@ -242,6 +242,15 @@ Options:
   -V, --version                Print version
 ```
 
+### Finder Quick Action
+
+After running `./export.sh`, you can right-click one or more audio or video files in Finder and choose **Quick Actions -> Transcribe**.
+
+- Runs `transcribe` in the background without opening a terminal window.
+- Saves `<filename>.txt` next to each source file (if a `.txt` file with that name already exists, it saves `<filename> 2.txt`, etc. instead of overwriting).
+- Shows a macOS notification when finished or if an error occurs.
+- If **Transcribe** does not appear in the Quick Actions menu, enable it under **System Settings -> General -> Login Items & Extensions -> Finder** (or **Extensions -> Finder**).
+
 ---
 
 ## Repository Layout
@@ -255,6 +264,8 @@ Options:
 ├── start.sh                 # Local launcher script
 ├── .github/workflows/       # CI: formatting, clippy and unit tests
 ├── audio/                   # Sample audio files for testing
+├── macos/
+│   └── Transcribe.workflow/ # Finder Quick Action (installed to ~/Library/Services)
 ├── models/
 │   └── coreml/              # Parakeet TDT 0.6B v3 CoreML bundles
 │       ├── Preprocessor.mlmodelc/
